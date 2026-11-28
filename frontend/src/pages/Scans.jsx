@@ -24,6 +24,9 @@ const scanOptions = {
   sensitiveInfo: { label: 'Sensitive Information Exposure', endpoint: '/scans/sensitive-info',
     description: 'Requests a short fixed list of commonly leaked file names (.env, backup.sql, config.ini, .git/config and similar) and flags any that return HTTP 200.',
     progress: 'Checking a short list of common sensitive file names. Please wait.' },
+  sqli: { label: 'SQL Injection', endpoint: '/scans/sqli',
+    description: "Submits a control login with random wrong credentials, then one boolean-based auth-bypass username (' OR '1'='1' -- ) on POST /login. A redirect to /dashboard for the payload but not the control confirms the bypass.",
+    progress: 'Sending a control login and a boolean auth-bypass login. Please wait.' },
 }
 
 export default function Scans() {
@@ -47,7 +50,7 @@ export default function Scans() {
     finally { setBusy(false) }
   }
   return <>
-    <div className="page-topline"><div><div className="eyebrow">SECURITY OPERATIONS</div><h1>Scan engine<span className="heading-dot">.</span></h1><p>Controlled XSS and security header testing for your authorized local websites.</p></div><Link className="btn btn-outline" to="/targets">Manage targets</Link></div>
+    <div className="page-topline"><div><div className="eyebrow">SECURITY OPERATIONS</div><h1>Scan engine<span className="heading-dot">.</span></h1><p>Controlled SQL Injection, XSS, security header and sensitive-file testing for your authorized local websites.</p></div><Link className="btn btn-outline" to="/targets">Manage targets</Link></div>
     <div className="panel scan-controls"><h2>{label}</h2><p>{selectedScan.description}</p>
       <form className="form-stack" onSubmit={run}>
         <label>Scan type<select aria-label="Scan type" value={scanType} disabled={busy} onChange={e => setScanType(e.target.value)}>{Object.entries(scanOptions).map(([id, scan]) => <option key={id} value={id}>{scan.label}</option>)}</select></label>

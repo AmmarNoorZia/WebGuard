@@ -12,12 +12,13 @@ class FoundationTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.json['scanner_ready'])
 
-    def test_all_three_xss_checks_are_implemented(self):
+    def test_implemented_feature_set(self):
         response = self.client.get('/api/features')
         self.assertEqual(len(response.json['features']), 5)
-        self.assertEqual([f['id'] for f in response.json['features'] if f['status'] == 'implemented'], ['xss'])
+        implemented = [f['id'] for f in response.json['features'] if f['status'] == 'implemented']
+        self.assertEqual(implemented, ['sqli', 'xss', 'headers', 'files'])
         self.assertEqual(response.json['features'][1]['modules'], ['xss_reflected', 'xss_stored', 'xss_dom'])
-        self.assertTrue(all(f['status'] == 'planned' for f in response.json['features'] if f['id'] != 'xss'))
+        self.assertTrue(all(f['status'] == 'planned' for f in response.json['features'] if f['id'] == 'cookies'))
 
     def test_loopback_addresses_accepted(self):
         for url in ['http://localhost:5001', 'http://127.0.0.1:5002', 'http://[::1]:5003']:

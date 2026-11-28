@@ -17,6 +17,7 @@ from scanners.xss_stored import run_scan as run_stored_scan
 from scanners.xss_dom import run_scan as run_dom_scan
 from scanners.headers import run_scan as run_headers_scan
 from scanners.sensitive_info import run_scan as run_sensitive_info_scan
+from scanners.sqli import run_scan as run_sqli_scan
 
 load_dotenv()
 app = Flask(__name__)
@@ -180,7 +181,7 @@ def features():
     return jsonify({
         "scanner_ready": True,
         "features": [
-            {"id": "sqli", "label": "SQL Injection", "status": "planned"},
+            {"id": "sqli", "label": "SQL Injection", "status": "implemented", "module": "sqli"},
             {"id": "xss", "label": "Reflected, Stored and DOM-Based Cross-Site Scripting", "status": "implemented", "module": "xss_reflected", "modules": ["xss_reflected", "xss_stored", "xss_dom"]},
             {"id": "headers", "label": "Security Headers", "status": "implemented", "module": "headers"},
             {"id": "cookies", "label": "Insecure Cookies", "status": "planned"},
@@ -291,6 +292,12 @@ def scan_headers():
 @authenticate
 def scan_sensitive_info():
     return execute_scan(run_sensitive_info_scan, "Sensitive Information Exposure")
+
+
+@app.post("/api/scans/sqli")
+@authenticate
+def scan_sqli():
+    return execute_scan(run_sqli_scan, "SQL Injection")
 
 
 def execute_scan(scanner, label):

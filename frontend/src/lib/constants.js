@@ -1,7 +1,7 @@
 import { DatabaseZap, CodeXml, ShieldCheck, Cookie, FileWarning } from 'lucide-react'
 
 export const modules = [
-  { id: 'sqli', name: 'SQL Injection', subtitle: 'Database input handling', icon: DatabaseZap, color: 'violet', implemented: false, status: 'Not implemented' },
+  { id: 'sqli', name: 'SQL Injection', subtitle: 'Database input handling', icon: DatabaseZap, color: 'violet', implemented: true, status: 'Implemented: boolean-based auth-bypass test on POST /login' },
   { id: 'xss', name: 'Reflected, Stored and DOM-Based XSS', subtitle: 'Unsafe browser output', icon: CodeXml, color: 'green', implemented: true, status: 'Implemented: browser-verified /search?q, /comments and /dom-xss tests' },
   { id: 'headers', name: 'Security Headers', subtitle: 'HTTP response safeguards', icon: ShieldCheck, color: 'blue', implemented: true, status: 'Implemented: checks / and /login for missing baseline security headers' },
   { id: 'cookies', name: 'Cookie Security', subtitle: 'Session cookie attributes', icon: Cookie, color: 'amber', implemented: false, status: 'Not implemented' },
