@@ -18,6 +18,9 @@ const scanOptions = {
   dom: { label: 'DOM-Based XSS', endpoint: '/scans/xss/dom',
     description: 'Tests browser-only URL fragment input on /dom-xss. Fresh Chrome contexts compare a clean baseline with the controlled DOM input, using identical server HTML and CSP enabled.',
     progress: 'Checking the marker-free server page, clean browser baseline and fragment-to-DOM execution. Please wait.' },
+  headers: { label: 'Security Headers', endpoint: '/scans/headers',
+    description: 'Fetches / and /login and checks for Content-Security-Policy, X-Content-Type-Options and clickjacking protection. A passive header check only; no payload is sent.',
+    progress: 'Requesting / and /login and inspecting response headers. Please wait.' },
 }
 
 export default function Scans() {
@@ -41,7 +44,7 @@ export default function Scans() {
     finally { setBusy(false) }
   }
   return <>
-    <div className="page-topline"><div><div className="eyebrow">SECURITY OPERATIONS</div><h1>Scan engine<span className="heading-dot">.</span></h1><p>Controlled Reflected, Stored and DOM-Based XSS testing for your authorized local websites.</p></div><Link className="btn btn-outline" to="/targets">Manage targets</Link></div>
+    <div className="page-topline"><div><div className="eyebrow">SECURITY OPERATIONS</div><h1>Scan engine<span className="heading-dot">.</span></h1><p>Controlled XSS and security header testing for your authorized local websites.</p></div><Link className="btn btn-outline" to="/targets">Manage targets</Link></div>
     <div className="panel scan-controls"><h2>{label}</h2><p>{selectedScan.description}</p>
       <form className="form-stack" onSubmit={run}>
         <label>Scan type<select aria-label="Scan type" value={scanType} disabled={busy} onChange={e => setScanType(e.target.value)}>{Object.entries(scanOptions).map(([id, scan]) => <option key={id} value={id}>{scan.label}</option>)}</select></label>
@@ -57,7 +60,7 @@ export default function Scans() {
     {history.items.filter(s => s.id !== latest?.id).map(s => <ScanResult key={s.id} scan={s}/>)}
     {!history.loading && !history.error && !history.items.length && !latest && <div className="panel"><EmptyState icon={Radar} title="No saved scans" text="Register a local lab website, sign in, and run the controlled test."/></div>}
     <SectionHeader eyebrow="MODULES" title="Implementation status"/>
-    <div className="module-grid">{modules.map(m => <div className="panel module-card" key={m.id}><div className={`module-icon tone-${m.color}`}><m.icon size={22}/></div><h3>{m.id === 'xss' ? 'Reflected, Stored and DOM-Based XSS' : m.name}</h3><p>{m.id === 'xss' ? 'Implemented: browser-verified /search?q, /comments and /dom-xss tests' : 'Not implemented'}</p></div>)}</div>
-    <div className="notice-strip"><div><strong>Scope of this module</strong><span>Each option runs one controlled XSS test. Cookie testing and other security modules are not implemented. Not detected does not prove a website has no XSS vulnerabilities.</span></div></div>
+    <div className="module-grid">{modules.map(m => <div className="panel module-card" key={m.id}><div className={`module-icon tone-${m.color}`}><m.icon size={22}/></div><h3>{m.name}</h3><p>{m.status}</p></div>)}</div>
+    <div className="notice-strip"><div><strong>Scope of this module</strong><span>Each option above runs one controlled test. Modules marked "Not implemented" are not yet available. Not detected does not prove a website is free of that class of vulnerability.</span></div></div>
   </>
 }
