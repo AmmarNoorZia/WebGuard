@@ -16,6 +16,7 @@ from scanners.xss_reflected import ScanBlocked, run_scan, validate_target as val
 from scanners.xss_stored import run_scan as run_stored_scan
 from scanners.xss_dom import run_scan as run_dom_scan
 from scanners.headers import run_scan as run_headers_scan
+from scanners.sensitive_info import run_scan as run_sensitive_info_scan
 
 load_dotenv()
 app = Flask(__name__)
@@ -183,7 +184,7 @@ def features():
             {"id": "xss", "label": "Reflected, Stored and DOM-Based Cross-Site Scripting", "status": "implemented", "module": "xss_reflected", "modules": ["xss_reflected", "xss_stored", "xss_dom"]},
             {"id": "headers", "label": "Security Headers", "status": "implemented", "module": "headers"},
             {"id": "cookies", "label": "Insecure Cookies", "status": "planned"},
-            {"id": "files", "label": "Sensitive Resources", "status": "planned"},
+            {"id": "files", "label": "Sensitive Resources", "status": "implemented", "module": "sensitive_info"},
         ],
     })
 
@@ -284,6 +285,12 @@ def scan_dom_xss():
 @authenticate
 def scan_headers():
     return execute_scan(run_headers_scan, "Security Headers")
+
+
+@app.post("/api/scans/sensitive-info")
+@authenticate
+def scan_sensitive_info():
+    return execute_scan(run_sensitive_info_scan, "Sensitive Information Exposure")
 
 
 def execute_scan(scanner, label):

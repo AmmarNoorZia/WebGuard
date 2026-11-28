@@ -21,6 +21,9 @@ const scanOptions = {
   headers: { label: 'Security Headers', endpoint: '/scans/headers',
     description: 'Fetches / and /login and checks for Content-Security-Policy, X-Content-Type-Options and clickjacking protection. A passive header check only; no payload is sent.',
     progress: 'Requesting / and /login and inspecting response headers. Please wait.' },
+  sensitiveInfo: { label: 'Sensitive Information Exposure', endpoint: '/scans/sensitive-info',
+    description: 'Requests a short fixed list of commonly leaked file names (.env, backup.sql, config.ini, .git/config and similar) and flags any that return HTTP 200.',
+    progress: 'Checking a short list of common sensitive file names. Please wait.' },
 }
 
 export default function Scans() {
